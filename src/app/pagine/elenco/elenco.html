@@ -1,0 +1,14 @@
+<section class="intro">
+  <h1>Prossimi eventi</h1>
+  <p>Workshop, talk e hackathon organizzati dalla scuola. Scegli un evento e iscriviti in pochi secondi.</p>
+</section>
+
+<div class="griglia">
+  @for (evento of servizio.eventi(); track evento.id) {
+    <app-evento-card [evento]="evento" (apri)="selezionato.set($event)" />
+  }
+</div>
+
+@if (selezionato(); as evento) {
+  <app-dettaglio-evento [evento]="evento" (chiudi)="selezionato.set(null)" />
+}

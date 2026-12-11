@@ -1,0 +1,13 @@
+<h1>Le mie iscrizioni</h1>
+
+<ul class="lista">
+  @for (iscrizione of servizio.iscrizioni(); track iscrizione.id) {
+    <li class="riga">
+      <div>
+        <strong>{{ iscrizione.titoloEvento }}</strong>
+        <p>{{ iscrizione.dataEvento }} · {{ iscrizione.persone }} persone · {{ iscrizione.nome }}</p>
+      </div>
+      <button type="button" (click)="servizio.annulla(iscrizione.id)">Annulla</button>
+    </li>
+  }
+</ul>

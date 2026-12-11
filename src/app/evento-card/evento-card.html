@@ -1,0 +1,20 @@
+<div class="card" (click)="apri.emit(evento())">
+  <div class="testata">
+    <span class="icona">{{ evento().icona }}</span>
+    <span class="categoria">{{ evento().categoria }}</span>
+  </div>
+
+  <h3 class="titolo">{{ evento().titolo }}</h3>
+
+  <p class="meta">{{ evento().data | date: 'EEEE d MMMM, HH:mm' : '' : 'it' }}</p>
+  <p class="meta">{{ evento().luogo }}</p>
+
+  <div class="piede">
+    @if (evento().postiLiberi > 0) {
+      <span class="posti">{{ evento().postiLiberi }} posti liberi</span>
+    } @else {
+      <span class="posti esauriti">Posti esauriti</span>
+    }
+    <span class="dettagli">Dettagli →</span>
+  </div>
+</div>

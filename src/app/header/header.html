@@ -1,0 +1,14 @@
+<header class="header">
+  <a class="logo" routerLink="/">
+    <span class="logo-icona">🎟️</span>
+    <span class="logo-testo">Eventi ITS</span>
+  </a>
+
+  <nav class="nav">
+    <a routerLink="/" routerLinkActive="attivo" [routerLinkActiveOptions]="{ exact: true }">Tutti gli eventi</a>
+    <a routerLink="/iscrizioni" routerLinkActive="attivo">Le mie iscrizioni</a>
+    <a routerLink="/info" routerLinkActive="attivo">Informazioni</a>
+  </nav>
+
+  <button class="accedi" type="button">Accedi</button>
+</header>

@@ -1,0 +1,46 @@
+<div class="sfondo" (click)="chiudi.emit()"></div>
+
+<div class="modale">
+  <span class="chiudi" (click)="chiudi.emit()">✕</span>
+
+  <div class="intestazione">
+    <span class="icona">{{ evento().icona }}</span>
+    <div>
+      <span class="categoria">{{ evento().categoria }}</span>
+      <h2>{{ evento().titolo }}</h2>
+    </div>
+  </div>
+
+  <p class="meta">📅 {{ evento().data | date: 'EEEE d MMMM yyyy, HH:mm' : '' : 'it' }}</p>
+  <p class="meta">📍 {{ evento().luogo }}</p>
+  <p class="descrizione">{{ evento().descrizione }}</p>
+  <p class="posti">Posti liberi: <strong>{{ evento().postiLiberi }}</strong> su {{ evento().postiTotali }}</p>
+
+  @if (confermata()) {
+    <div class="successo">
+      <strong>Iscrizione confermata!</strong>
+      <p>Ti abbiamo riservato {{ persone }} {{ persone === 1 ? 'posto' : 'posti' }}. La trovi in "Le mie iscrizioni".</p>
+    </div>
+  } @else {
+    <form class="form" (submit)="$event.preventDefault()">
+      <h3>Iscriviti</h3>
+
+      <label>
+        Nome e cognome
+        <input type="text" name="nome" [(ngModel)]="nome" placeholder="Mario Rossi" />
+      </label>
+
+      <label>
+        Email
+        <input type="text" name="email" [(ngModel)]="email" placeholder="mario.rossi@email.it" />
+      </label>
+
+      <label>
+        Numero di persone
+        <input type="number" name="persone" [(ngModel)]="persone" />
+      </label>
+
+      <button class="conferma" type="button" (click)="conferma()">Conferma iscrizione</button>
+    </form>
+  }
+</div>

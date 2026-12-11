@@ -1,0 +1,7 @@
+.box {
+  max-width: 720px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  line-height: 1.6;
+}

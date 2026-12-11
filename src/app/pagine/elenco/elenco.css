@@ -1,0 +1,15 @@
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+}
+
+.intro p {
+  margin: 0 0 28px;
+  color: #4b5563;
+}
+
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(3, 340px);
+  gap: 24px;
+}
